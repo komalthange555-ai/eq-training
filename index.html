@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EQ Training — Emotional Intelligence at Work</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --bg:#ffffff;--bg2:#f5f5f3;--bg3:#efefec;
+    --text:#1a1a18;--text2:#5c5c58;--text3:#9a9a94;
+    --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);
+    --radius:8px;--radius-lg:12px;
+    --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg:#1c1c1a;--bg2:#252523;--bg3:#2e2e2b;
+      --text:#f0efe8;--text2:#a8a8a0;--text3:#6a6a62;
+      --border:rgba(255,255,255,0.1);--border2:rgba(255,255,255,0.2);
+    }
+  }
+  body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;padding:2rem 1rem;}
+  .container{max-width:680px;margin:0 auto;}
+  .header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem;}
+  .eyebrow{font-size:11px;letter-spacing:0.09em;text-transform:uppercase;color:var(--text3);margin-bottom:6px;}
+  h1{font-size:20px;font-weight:500;color:var(--text);}
+  .tabs{display:flex;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap;}
+  .tab{padding:7px 14px;border:0.5px solid var(--border2);border-radius:var(--radius);background:transparent;cursor:pointer;font-size:13px;color:var(--text2);font-family:var(--font);transition:all 0.15s;}
+  .tab.active{background:var(--bg2);color:var(--text);font-weight:500;border-color:var(--border2);}
+  .tab-panel{display:none;}.tab-panel.active{display:block;}
+  .intro{font-size:13px;color:var(--text2);margin-bottom:1rem;line-height:1.6;}
+  .emotion-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem;}
+  .e-tile{border-radius:var(--radius-lg);cursor:pointer;transition:transform 0.15s;text-align:center;padding:14px 8px;}
+  .e-tile:hover{transform:translateY(-2px);}
+  .e-avatar{width:32px;height:32px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;}
+  .e-name{font-size:12px;font-weight:500;margin-bottom:2px;}
+  .e-word{font-size:11px;opacity:0.7;}
+  .detail-panel{border-radius:var(--radius-lg);padding:1rem 1.25rem;background:var(--bg2);}
+  .detail-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+  .detail-avatar{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+  .detail-desc{font-size:14px;line-height:1.65;margin-bottom:14px;}
+  .detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .detail-card{border-radius:var(--radius);padding:10px 12px;}
+  .detail-card-label{font-size:10px;font-weight:500;margin-bottom:5px;text-transform:uppercase;letter-spacing:0.06em;}
+  .detail-card-text{font-size:12px;line-height:1.5;}
+  .audio-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:0.5px solid var(--border);border-radius:20px;background:var(--bg2);cursor:pointer;font-size:11px;color:var(--text2);font-family:var(--font);transition:all 0.15s;user-select:none;}
+  .audio-pill:hover{border-color:var(--border2);color:var(--text);}
+  .audio-pill.playing{background:#dbeafe;border-color:#93c5fd;color:#1e40af;}
+  @media(prefers-color-scheme:dark){.audio-pill.playing{background:#1e3a5f;border-color:#2563eb;color:#93c5fd;}}
+  .wave{display:flex;align-items:center;gap:2px;height:12px;}
+  .wave span{display:block;width:2px;border-radius:1px;background:currentColor;}
+  .wave span.active{animation:wv 0.6s ease-in-out infinite alternate;}
+  @keyframes wv{from{height:3px}to{height:10px}}
+  .sc-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+  .sc-card{border:0.5px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1rem;background:var(--bg);}
+  .sc-ctx{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--text3);margin-bottom:8px;}
+  .sc-scene{font-size:14px;line-height:1.7;}
+  .eq-opt{width:100%;text-align:left;padding:11px 14px;border:0.5px solid var(--border);border-radius:var(--radius);background:var(--bg);cursor:pointer;font-size:13px;color:var(--text);line-height:1.55;margin-bottom:8px;font-family:var(--font);transition:background 0.12s,border-color 0.12s;display:block;}
+  .eq-opt:hover:not(:disabled){background:var(--bg2);}
+  .eq-opt:disabled{cursor:default;}
+  .sc-fb{border-radius:var(--radius);padding:12px 14px;margin-bottom:1rem;font-size:13px;line-height:1.6;display:none;}
+  .btn{padding:8px 18px;border:0.5px solid var(--border2);border-radius:var(--radius);background:transparent;cursor:pointer;font-size:13px;font-family:var(--font);color:var(--text);}
+  .btn:hover{background:var(--bg2);}
+  .result-center{text-align:center;padding:2rem 1rem;}
+  .result-circle{width:80px;height:80px;border-radius:50%;margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;}
+  .result-pct{font-size:22px;font-weight:500;}
+  .result-title{font-size:18px;font-weight:500;margin-bottom:8px;}
+  .result-msg{font-size:14px;color:var(--text2);line-height:1.7;max-width:400px;margin:0 auto 1.5rem;}
+  .bp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1.5rem;}
+  .bp-card{border-radius:var(--radius-lg);padding:14px;cursor:pointer;border:0.5px solid transparent;transition:border-color 0.15s;}
+  .bp-name{font-size:13px;font-weight:500;margin-bottom:3px;}
+  .bp-desc{font-size:11px;opacity:0.7;}
+  .breath-player{text-align:center;padding:1.5rem 0;}
+  .breath-ring{width:90px;height:90px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;cursor:pointer;font-size:13px;font-weight:500;transition:transform 0.8s ease;font-family:var(--font);}
+  .breath-label{font-size:14px;font-weight:500;margin-bottom:4px;}
+  .breath-hint{font-size:12px;color:var(--text2);}
+  @media(max-width:480px){
+    .emotion-grid{grid-template-columns:repeat(2,1fr);}
+    .detail-grid{grid-template-columns:1fr;}
+    .bp-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <p class="eyebrow">Professional EQ Training</p>
+      <h1>Emotional intelligence at work</h1>
+    </div>
+    <button class="audio-pill playing" id="master-toggle" onclick="toggleMaster()">
+      <div class="wave" id="master-wave">
+        <span style="height:4px;animation-delay:0s" class="active"></span>
+        <span style="height:7px;animation-delay:0.15s" class="active"></span>
+        <span style="height:5px;animation-delay:0.3s" class="active"></span>
+        <span style="height:9px;animation-delay:0.1s" class="active"></span>
+      </div>
+      <span id="master-label">Sound on</span>
+    </button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('map')">Emotion map</button>
+    <button class="tab" onclick="switchTab('scenarios')">Scenario lab</button>
+    <button class="tab" onclick="switchTab('breathwork')">Breathwork</button>
+  </div>
+
+  <div id="tab-map" class="tab-panel active">
+    <p class="intro">Select any emotion to explore its workplace dynamics and hear its tonal signature.</p>
+    <div class="emotion-grid" id="emotion-grid"></div>
+    <div id="emotion-detail"></div>
+  </div>
+
+  <div id="tab-scenarios" class="tab-panel"></div>
+
+  <div id="tab-breathwork" class="tab-panel">
+    <p class="intro">Use guided breath cycles with tones to regulate your nervous system before high-stakes interactions.</p>
+    <div class="bp-grid" id="breath-presets"></div>
+    <div class="breath-player" id="breath-player"></div>
+  </div>
+</div>
+
+<script>
+let audioCtx=null,masterOn=true,curEmotion=null,curSc=0,totalScore=0,scAnswered=false;
+let breathInterval=null,breathPreset=null,breathPhaseIdx=0,breathTick=0,breathRunning=false;
+let breathOsc=null,breathGain=null;
+
+function getCtx(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
+function playTone(freq,type,dur,vol,delay,attack,release){
+  type=type||'sine';dur=dur||0.5;vol=vol||0.18;delay=delay||0;attack=attack||0.02;release=release||0.15;
+  if(!masterOn)return;
+  try{const ctx=getCtx(),o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type=type;o.frequency.value=freq;const t=ctx.currentTime+delay;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+attack);g.gain.setValueAtTime(vol,t+dur-release);g.gain.linearRampToValueAtTime(0,t+dur);o.start(t);o.stop(t+dur);}catch(e){}
+}
+function playChord(freqs,dur,vol){dur=dur||1.2;vol=vol||0.12;freqs.forEach(function(f,i){playTone(f,'sine',dur,vol,i*0.04);});}
+function playEmotion(id){
+  if(!masterOn)return;
+  var m={
+    joy:function(){playChord([523,659,784,1047],1.5,0.12);playTone(1047,'sine',0.3,0.08,0.4);},
+    trust:function(){playChord([440,554,659],2,0.11);playTone(330,'sine',2,0.07);},
+    fear:function(){playTone(220,'sawtooth',0.4,0.09);playTone(233,'sawtooth',1.2,0.07,0.1);playTone(196,'sine',1.5,0.06,0.2);},
+    surprise:function(){playTone(880,'sine',0.08,0.2);playTone(660,'sine',0.6,0.12,0.12);playTone(1100,'sine',0.3,0.1,0.08);},
+    sadness:function(){playTone(293,'sine',2,0.1);playTone(349,'sine',2,0.08,0.3);playTone(261,'sine',3,0.07,0.6);},
+    disgust:function(){playTone(311,'square',0.3,0.1);playTone(370,'square',0.4,0.08,0.15);playTone(277,'sine',1,0.07,0.4);},
+    anger:function(){playTone(110,'sawtooth',0.3,0.15);playTone(165,'sawtooth',0.5,0.12,0.1);playTone(220,'square',0.8,0.1,0.2);},
+    anticipation:function(){[0,0.18,0.32,0.46].forEach(function(d,i){playTone([440,523,587,659][i],'sine',0.35,0.12,d);});}
+  };
+  if(m[id])m[id]();
+}
+function playScoreFeedback(eq){
+  if(!masterOn)return;
+  if(eq===3){playChord([523,659,784],1,0.12);setTimeout(function(){playTone(1047,'sine',0.4,0.1);},250);}
+  else if(eq===2){playChord([440,523,659],0.8,0.1);}
+  else if(eq===1){playTone(349,'sine',0.6,0.1);playTone(329,'sine',0.8,0.08,0.2);}
+  else{playTone(220,'sawtooth',0.3,0.12);playTone(207,'sine',0.8,0.1,0.15);}
+}
+function toggleMaster(){
+  masterOn=!masterOn;
+  document.getElementById('master-label').textContent=masterOn?'Sound on':'Sound off';
+  document.getElementById('master-toggle').classList.toggle('playing',masterOn);
+  document.querySelectorAll('#master-wave span').forEach(function(s,i){
+    s.classList.toggle('active',masterOn);
+    if(masterOn)s.style.animationDelay=[0,0.15,0.3,0.1][i]+'s';
+  });
+  if(masterOn){getCtx();playTone(659,'sine',0.3,0.1);}
+}
+
+var EM=[
+  {id:'joy',name:'Joy',word:'Energizing',fill:'#FAEEDA',accent:'#EF9F27',text:'#412402',desc:'Joy fuels motivation and creativity. In the workplace, it drives engagement and fosters collaboration.',body:'Warmth in chest, lightness, increased energy, expansive thinking',trigger:'Recognition, meaningful progress, team wins, positive feedback',reg:'Channel joy into gratitude and acknowledgment — share it to multiply its effect.',sound:'Bright ascending chord'},
+  {id:'trust',name:'Trust',word:'Stabilizing',fill:'#E1F5EE',accent:'#1D9E75',text:'#04342C',desc:'Trust is the foundation of all effective collaboration. It reduces cognitive overhead and enables vulnerability.',body:'Calm breathing, relaxed shoulders, open posture, steady focus',trigger:'Consistent behavior, transparent communication, demonstrated competence',reg:'Build trust incrementally — keep small commitments to create conditions for larger ones.',sound:'Warm sustained harmony'},
+  {id:'fear',name:'Fear',word:'Alerting',fill:'#EEEDFE',accent:'#7F77DD',text:'#26215C',desc:'Fear signals perceived threat. At work it often appears as anxiety about performance, change, or conflict.',body:'Tight chest, shallow breathing, heightened alertness, narrowed thinking',trigger:'Ambiguity, high-stakes decisions, social risk, job insecurity',reg:'Name the specific threat. Break it into controllable elements. Fear shrinks when made concrete.',sound:'Tense dissonant overtones'},
+  {id:'surprise',name:'Surprise',word:'Disrupting',fill:'#FAECE7',accent:'#D85A30',text:'#4A1B0C',desc:'Surprise interrupts habitual thinking — it can be a creative opening or destabilizing shock depending on framing.',body:'Brief freeze, wide eyes, sharp intake of breath, mental reset',trigger:'Unexpected feedback, sudden changes, new information, unplanned outcomes',reg:'Pause before reacting. Surprise is neutral — your chosen response shapes its impact.',sound:'Sharp staccato burst'},
+  {id:'sadness',name:'Sadness',word:'Deepening',fill:'#E6F1FB',accent:'#378ADD',text:'#042C53',desc:'Sadness signals loss and the need for reflection. Leaders who acknowledge it build psychological safety.',body:'Heaviness, quietness, slowed movement, inward focus',trigger:'Project failure, team changes, unmet expectations, missed opportunities',reg:'Allow processing time. Sadness carries important information about what you value.',sound:'Slow descending minor tones'},
+  {id:'disgust',name:'Disgust',word:'Rejecting',fill:'#EAF3DE',accent:'#639922',text:'#173404',desc:'Disgust signals a values violation. In professional settings it often indicates ethical discomfort or quality concerns.',body:'Wrinkled brow, pulling back, nausea, strong sense of wrongness',trigger:'Perceived dishonesty, poor quality standards, values misalignment, norm violations',reg:'Ask: what value is being threatened? Articulate it clearly before acting on the feeling.',sound:'Dissonant square texture'},
+  {id:'anger',name:'Anger',word:'Mobilizing',fill:'#FCEBEB',accent:'#E24B4A',text:'#501313',desc:'Anger signals an obstacle or injustice. Channeled well, it drives advocacy and meaningful change.',body:'Heat in face, muscle tension, rapid heartbeat, urge to act',trigger:'Injustice, blocked goals, disrespect, repeated frustration',reg:"Cool down first. Convert anger's energy into problem-solving or boundary-setting.",sound:'Heavy sawtooth pulses'},
+  {id:'anticipation',name:'Anticipation',word:'Forward-looking',fill:'#FBEAF0',accent:'#D4537E',text:'#4B1528',desc:'Anticipation focuses attention on the future. It powers planning, goal-setting, and strategic thinking.',body:'Alertness, forward-leaning posture, mental rehearsal, heightened focus',trigger:'Approaching deadlines, new opportunities, important meetings, upcoming decisions',reg:'Use the energy proactively. Plan and prepare, then release what you cannot control.',sound:'Rising staccato sequence'}
+];
+
+var SCENARIOS=[
+  {ctx:'Team meeting',scene:'During a presentation, a senior colleague interrupts your point and says "That\'s been tried before — it didn\'t work." Others look to you for a response.',opts:[{t:'"I appreciate that context. Can you share what specifically didn\'t work? That would help us refine this version."',eq:3,lv:'High EQ',c:'#EAF3DE',bc:'#639922',tc:'#173404',fb:'You acknowledged their experience, stayed curious, and redirected the conversation constructively.'},{t:'"Actually, I think this situation is different." Then continue the presentation.',eq:2,lv:'Moderate EQ',c:'#FAEEDA',bc:'#EF9F27',tc:'#412402',fb:'You asserted your view, but missed an opportunity to engage their knowledge as a resource.'},{t:'Smile, nod, and quietly move on to the next slide.',eq:1,lv:'Avoidant',c:'#FAEEDA',bc:'#BA7517',tc:'#412402',fb:'Avoiding conflict preserved surface calm but leaves the objection unresolved and may signal low confidence.'},{t:'"If it\'s been tried before, why weren\'t you able to make it work?"',eq:0,lv:'Low EQ',c:'#FCEBEB',bc:'#E24B4A',tc:'#501313',fb:'This escalates tension and puts a colleague on the defensive — likely to derail the meeting.'}]},
+  {ctx:'Direct report check-in',scene:'A usually high-performing team member has been missing deadlines and seems disengaged for two weeks.',opts:[{t:'"I\'ve noticed you seem less present lately — I want to check in. Is there anything I can support you with?"',eq:3,lv:'High EQ',c:'#EAF3DE',bc:'#639922',tc:'#173404',fb:'Curious, non-judgmental, and caring. You create a safe opening without assuming causes.'},{t:'"You\'ve missed two deadlines. I need to understand your plan to get back on track."',eq:1,lv:'Task-focused',c:'#FAEEDA',bc:'#BA7517',tc:'#412402',fb:'Addresses the symptom without the person. Useful for accountability but may miss the root cause.'},{t:'"I\'ve noticed a change. Let\'s talk — here\'s what I\'ve observed."',eq:2,lv:'Moderate EQ',c:'#FAEEDA',bc:'#EF9F27',tc:'#412402',fb:'Good initiation, but leading with observations rather than a question may feel evaluative.'},{t:'Wait another week to see if performance improves before saying anything.',eq:0,lv:'Avoidant',c:'#FCEBEB',bc:'#E24B4A',tc:'#501313',fb:'Delay signals unawareness or avoidance — neither builds the trust needed to address the issue.'}]},
+  {ctx:'Receiving feedback',scene:'Your manager says your client report "missed the point." You worked late on it and felt it was your best work.',opts:[{t:'"That\'s disappointing to hear — can you show me specifically where it diverged from what you needed?"',eq:3,lv:'High EQ',c:'#EAF3DE',bc:'#639922',tc:'#173404',fb:'You regulate disappointment, stay open, and seek specifics. This is exactly what growth looks like.'},{t:'"I\'m a bit surprised — I felt good about this one. What would \'on-point\' have looked like?"',eq:2,lv:'Moderate EQ',c:'#FAEEDA',bc:'#EF9F27',tc:'#412402',fb:'You share your reaction honestly and ask for clarity. Minor risk: "I felt good about it" can sound defensive.'},{t:'"Okay, I\'ll redo it." Then leave and feel frustrated privately.',eq:1,lv:'Suppressive',c:'#FAEEDA',bc:'#BA7517',tc:'#412402',fb:'Compliance without clarity leads to recurring misalignment — and unexpressed frustration compounds.'},{t:'"I worked late on this. I\'m not sure what more you want from me."',eq:0,lv:'Reactive',c:'#FCEBEB',bc:'#E24B4A',tc:'#501313',fb:'Effort is not the same as outcome. This defensiveness makes receiving feedback harder in future.'}]},
+  {ctx:'Cross-functional tension',scene:'You discover that another team made a decision affecting your project — without consulting you. The deadline is tomorrow.',opts:[{t:'Message the other team lead: "This affects my project — can we talk in the next 30 minutes to figure this out together?"',eq:3,lv:'High EQ',c:'#EAF3DE',bc:'#639922',tc:'#173404',fb:'Fast, collaborative, and solution-oriented. You escalate the situation without escalating conflict.'},{t:'Adapt your project overnight and raise the communication issue later.',eq:2,lv:'Pragmatic',c:'#FAEEDA',bc:'#EF9F27',tc:'#412402',fb:'Effective short-term, but deferring the issue means it may recur. Document and follow up.'},{t:'Copy your manager and the other team\'s manager on an email detailing the issue.',eq:1,lv:'Escalatory',c:'#FAEEDA',bc:'#BA7517',tc:'#412402',fb:'May create more conflict before direct collaboration has been attempted.'},{t:'Message the other team: "Why wasn\'t I included? This is a real problem."',eq:0,lv:'Reactive',c:'#FCEBEB',bc:'#E24B4A',tc:'#501313',fb:'Leads with blame rather than solution. Urgency requires fixing the problem first.'}]},
+  {ctx:'Public recognition',scene:'Your project receives unexpected praise from senior leadership. A team member who contributed significantly is not mentioned.',opts:[{t:'"Thank you — I also want to name [colleague], whose work on [specific aspect] was critical to this outcome."',eq:3,lv:'High EQ',c:'#EAF3DE',bc:'#639922',tc:'#173404',fb:'Generous, specific, and timely. This builds psychological safety and reinforces the behaviors that created success.'},{t:'"Oh, it was really a team effort — I can\'t take credit."',eq:2,lv:'Modest',c:'#FAEEDA',bc:'#EF9F27',tc:'#412402',fb:'Humility is good, but vague deflection is far less powerful than specific, visible acknowledgment.'},{t:'Accept the praise and send a thank-you message to your team afterward.',eq:1,lv:'Partial',c:'#FAEEDA',bc:'#BA7517',tc:'#412402',fb:'The private thank-you matters but misses the high-visibility moment that would have meant most.'},{t:'Accept the recognition with a smile and say nothing further.',eq:0,lv:'Missed opportunity',c:'#FCEBEB',bc:'#E24B4A',tc:'#501313',fb:'In that moment, silence reads as taking sole credit. The team member likely notices.'}]}
+];
+
+var BREATH_PRESETS=[
+  {id:'box',name:'Box breathing',desc:'Steady focus',fill:'#E6F1FB',accent:'#378ADD',text:'#042C53',phases:[{label:'Inhale',dur:4},{label:'Hold',dur:4},{label:'Exhale',dur:4},{label:'Hold',dur:4}],freq:174,freq2:261},
+  {id:'478',name:'4-7-8 method',desc:'Deep calm',fill:'#E1F5EE',accent:'#1D9E75',text:'#04342C',phases:[{label:'Inhale',dur:4},{label:'Hold',dur:7},{label:'Exhale',dur:8}],freq:136,freq2:204},
+  {id:'coherence',name:'Heart coherence',desc:'Emotional reset',fill:'#FBEAF0',accent:'#D4537E',text:'#4B1528',phases:[{label:'Inhale',dur:5},{label:'Exhale',dur:5}],freq:256,freq2:384}
+];
+
+var grid=document.getElementById('emotion-grid');
+EM.forEach(function(e){
+  var d=document.createElement('div');d.className='e-tile';d.id='tile-'+e.id;d.style.background=e.fill;
+  d.innerHTML='<div class="e-avatar" style="background:'+e.accent+'"><span style="font-size:11px;font-weight:500;color:white;">'+e.name.slice(0,2).toUpperCase()+'</span></div><p class="e-name" style="color:'+e.text+'">'+e.name+'</p><p class="e-word" style="color:'+e.text+'">'+e.word+'</p>';
+  d.onclick=function(){showEmotionDetail(e);};grid.appendChild(d);
+});
+
+function showEmotionDetail(e){
+  if(curEmotion){var p=document.getElementById('tile-'+curEmotion);if(p)p.style.outline='none';}
+  curEmotion=e.id;
+  var tile=document.getElementById('tile-'+e.id);tile.style.outline='2px solid '+e.accent;tile.style.outlineOffset='2px';
+  playEmotion(e.id);
+  var det=document.getElementById('emotion-detail');
+  det.className='detail-panel';det.style.border='0.5px solid '+e.accent;
+  det.innerHTML='<div class="detail-header"><div class="detail-avatar" style="background:'+e.accent+'"><span style="font-size:12px;font-weight:500;color:white;">'+e.name.slice(0,2).toUpperCase()+'</span></div><div style="flex:1"><p style="font-size:15px;font-weight:500;color:var(--text)">'+e.name+'</p><p style="font-size:12px;color:var(--text2)">'+e.word+'</p></div><button class="audio-pill" onclick="playEmotion(\''+e.id+'\')"><div class="wave"><span style="height:4px"></span><span style="height:7px"></span><span style="height:5px"></span><span style="height:9px"></span></div><span>'+e.sound+'</span></button></div><p class="detail-desc">'+e.desc+'</p><div class="detail-grid">'+[['Body signals',e.body],['Common triggers',e.trigger],['Regulate by',e.reg]].map(function(item){return'<div class="detail-card" style="background:'+e.fill+'"><p class="detail-card-label" style="color:'+e.text+'">'+item[0]+'</p><p class="detail-card-text" style="color:'+e.text+'">'+item[1]+'</p></div>';}).join('')+'</div>';
+}
+
+function buildScenarioShell(){
+  document.getElementById('tab-scenarios').innerHTML='<div class="sc-header"><p style="font-size:13px;color:var(--text2)">Scenario <span id="sc-num">1</span> of 5</p><p style="font-size:13px;font-weight:500">Score: <span id="sc-score">0</span> / 15</p></div><div class="sc-card" id="sc-card"></div><div id="sc-opts"></div><div class="sc-fb" id="sc-fb"></div><button class="btn" id="sc-next" style="display:none" onclick="nextSc()">Next scenario →</button>';
+}
+
+function renderSc(){
+  scAnswered=false;
+  var sc=SCENARIOS[curSc];
+  document.getElementById('sc-num').textContent=curSc+1;
+  document.getElementById('sc-card').innerHTML='<p class="sc-ctx">'+sc.ctx+'</p><p class="sc-scene">'+sc.scene+'</p>';
+  var shuffled=sc.opts.slice().sort(function(){return Math.random()-0.5;});
+  document.getElementById('sc-opts').innerHTML=shuffled.map(function(o){return'<button class="eq-opt" onclick="selOpt('+sc.opts.indexOf(o)+',this)">'+o.t+'</button>';}).join('');
+  document.getElementById('sc-fb').style.display='none';
+  var nx=document.getElementById('sc-next');nx.style.display='none';nx.textContent='Next scenario →';nx.onclick=nextSc;
+}
+
+function selOpt(idx,btn){
+  if(scAnswered)return;scAnswered=true;
+  var opt=SCENARIOS[curSc].opts[idx];
+  totalScore+=opt.eq;document.getElementById('sc-score').textContent=totalScore;
+  document.querySelectorAll('.eq-opt').forEach(function(b){b.disabled=true;});
+  btn.style.background=opt.c;btn.style.borderColor=opt.bc;btn.style.color=opt.tc;
+  playScoreFeedback(opt.eq);
+  var fb=document.getElementById('sc-fb');
+  fb.style.cssText='display:block;background:'+opt.c+';border-left:3px solid '+opt.bc+';padding:12px 14px;margin-bottom:1rem;border-radius:8px;font-size:13px;line-height:1.6;';
+  fb.innerHTML='<p style="font-size:12px;font-weight:500;color:'+opt.tc+';margin-bottom:4px;">'+opt.lv+' · '+opt.eq+'/3 points</p><p style="font-size:13px;color:'+opt.tc+';line-height:1.6;">'+opt.fb+'</p>';
+  var nx=document.getElementById('sc-next');nx.style.display='inline-block';
+  if(curSc===SCENARIOS.length-1){nx.textContent='See results →';nx.onclick=showResults;}
+}
+
+function nextSc(){curSc++;renderSc();}
+
+function showResults(){
+  var pct=Math.round((totalScore/15)*100);
+  var lv,c,tc,msg;
+  if(pct>=80){lv='Strong EQ';c='#EAF3DE';tc='#173404';msg='You consistently chose responses that balance emotional awareness with professional effectiveness.';}
+  else if(pct>=53){lv='Developing EQ';c='#FAEEDA';tc='#412402';msg='You show strong awareness in several areas. Review the moments where awareness turned into reactivity.';}
+  else{lv='Building EQ';c='#FCEBEB';tc='#501313';msg='EQ is a learnable skill. Revisit each scenario and notice where task logic overrode emotional intelligence.';}
+  playChord(pct>=80?[523,659,784,1047]:pct>=53?[440,523,659]:[293,349,392],2,0.1);
+  document.getElementById('tab-scenarios').innerHTML='<div class="result-center"><div class="result-circle" style="background:'+c+'"><p class="result-pct" style="color:'+tc+'">'+pct+'%</p></div><p class="result-title">'+lv+'</p><p class="result-msg">'+msg+'</p><button class="btn" onclick="restartSc()">Try again</button></div>';
+}
+
+function restartSc(){curSc=0;totalScore=0;buildScenarioShell();renderSc();}
+
+var bpContainer=document.getElementById('breath-presets');
+BREATH_PRESETS.forEach(function(bp){
+  var d=document.createElement('div');d.className='bp-card';d.id='bp-'+bp.id;d.style.background=bp.fill;
+  d.innerHTML='<p class="bp-name" style="color:'+bp.text+'">'+bp.name+'</p><p class="bp-desc" style="color:'+bp.text+'">'+bp.desc+'</p>';
+  d.onclick=function(){selectBreath(bp);};bpContainer.appendChild(d);
+});
+
+function selectBreath(bp){
+  BREATH_PRESETS.forEach(function(b){var el=document.getElementById('bp-'+b.id);if(el)el.style.borderColor='transparent';});
+  document.getElementById('bp-'+bp.id).style.borderColor=bp.accent;
+  breathPreset=bp;renderBreathPlayer(bp);
+}
+
+function renderBreathPlayer(bp){
+  var total=bp.phases.reduce(function(s,p){return s+p.dur;},0);
+  document.getElementById('breath-player').innerHTML='<div class="breath-ring" id="breath-ring" onclick="toggleBreath()" style="border-color:'+bp.accent+';background:'+bp.fill+';color:'+bp.text+'">Start</div><p class="breath-label" id="breath-label">Ready</p><p class="breath-hint">'+total+'s cycle · '+bp.phases.map(function(p){return p.label+' '+p.dur+'s';}).join(' · ')+'</p>';
+}
+
+function toggleBreath(){
+  if(!breathPreset)return;
+  if(breathRunning){
+    breathRunning=false;clearInterval(breathInterval);stopBreathTone();
+    document.getElementById('breath-ring').textContent='Resume';
+    document.getElementById('breath-label').textContent='Paused';
+  } else {
+    breathRunning=true;if(breathTick===0)breathPhaseIdx=0;
+    runBreathTick();breathInterval=setInterval(runBreathTick,1000);
+    document.getElementById('breath-ring').textContent='Pause';
+  }
+}
+
+function startBreathTone(freq,vol){
+  stopBreathTone();if(!masterOn)return;
+  try{var ctx=getCtx();breathOsc=ctx.createOscillator();breathGain=ctx.createGain();breathOsc.connect(breathGain);breathGain.connect(ctx.destination);breathOsc.type='sine';breathOsc.frequency.value=freq;breathGain.gain.setValueAtTime(0,ctx.currentTime);breathGain.gain.linearRampToValueAtTime(vol,ctx.currentTime+0.3);breathOsc.start();}catch(e){}
+}
+
+function stopBreathTone(){
+  try{if(breathGain&&breathOsc){breathGain.gain.linearRampToValueAtTime(0,getCtx().currentTime+0.3);setTimeout(function(){try{breathOsc.stop();}catch(e){}},400);breathOsc=null;breathGain=null;}}catch(e){}
+}
+
+function runBreathTick(){
+  if(!breathPreset||!breathRunning)return;
+  var phase=breathPreset.phases[breathPhaseIdx];
+  if(breathTick===0){
+    var isInhale=phase.label==='Inhale',isHold=phase.label==='Hold';
+    startBreathTone(isInhale?breathPreset.freq2:isHold?breathPreset.freq:breathPreset.freq*0.75,isHold?0.04:0.09);
+    var ring=document.getElementById('breath-ring'),lbl=document.getElementById('breath-label');
+    if(ring)ring.style.transform=isInhale?'scale(1.18)':isHold?'scale(1.18)':'scale(0.88)';
+    if(lbl)lbl.textContent=phase.label+' — '+phase.dur+'s';
+  }
+  breathTick++;
+  if(breathTick>=phase.dur){breathTick=0;breathPhaseIdx=(breathPhaseIdx+1)%breathPreset.phases.length;stopBreathTone();}
+}
+
+function switchTab(tab){
+  ['map','scenarios','breathwork'].forEach(function(t){
+    var el=document.getElementById('tab-'+t);
+    el.style.display=t===tab?'block':'none';
+    el.classList.toggle('active',t===tab);
+  });
+  document.querySelectorAll('.tab').forEach(function(b,i){
+    b.classList.toggle('active',['map','scenarios','breathwork'][i]===tab);
+  });
+  if(tab==='breathwork'&&!breathPreset)selectBreath(BREATH_PRESETS[0]);
+}
+
+buildScenarioShell();renderSc();selectBreath(BREATH_PRESETS[0]);
+</script>
+</body>
+</html>
